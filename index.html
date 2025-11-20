@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Variation de lumière fluide</title>
+<style>
+body {
+transition: background-color 3s linear;
+font-size: 20px;
+letter-spacing: -3px;
+line-height: 40px;
+font-weight: bold;
+font-family: Arial, sans-serif;
+margin: 50px 30px 40px 30px;
+}
+
+echelle {
+transition: opacity 3s linear;
+}
+
+/* Couleurs des teintes du texte */
+[value="0"] { color: #31486b; }
+[value="1"] { color: #253959; }
+[value="2"] { color: #203557; }
+[value="3"] { color: #1c3052; }
+[value="4"] { color: #152a4a; }
+[value="5"] { color: #122545; }
+[value="6"] { color: #0d203d; }
+[value="7"] { color: #0a1b38; }
+[value="8"] { color: #071936; }
+[value="9"] { color: #061733; }
+</style>
+</head>
+
+<body>
+<!-- Texte -->
+<echelle value="0">L'après-midi, il se </echelle>
+<echelle value="5">purifia </echelle>
+<echelle value="0">dans les eaux du fleuve, adora </echelle>
+<echelle value="2">les dieux planétaires, </echelle>
+<echelle value="3">prononça les syllabes licites d'un nom puissant</echelle>
+<echelle value="1"> et s'endormit. Presque </echelle>
+<echelle value="0">immédiatement, </echelle>
+<echelle value="3">il </echelle>
+<echelle value="5">rêva </echelle>
+<echelle value="3">d'un cœur qui battait.</echelle>
+<echelle value="2">Il le </echelle>
+<echelle value="7">rêva </echelle>
+<echelle value="4">actif, grenat dans la pénombre </echelle>
+<echelle value="5">d'un </echelle>
+<echelle value="7">corps humain</echelle>
+<echelle value="4">encore </echelle>
+<echelle value="8">sans visage ni sexe ; </echelle>
+<echelle value="6">il le rêva avec un minutieux amour pendant quatorze </echelle>
+<echelle value="2">nuits lucides. </echelle>
+<echelle value="1">Chaque nuit, il le percevait avec une plus grande </echelle>
+<echelle value="0">évidence. </echelle>
+<echelle value="2"> Il ne le touchait pas : il se bornait à l'attester, à </echelle>
+<echelle value="0">l'observer, </echelle>
+<echelle value="2">parfois à le corriger </echelle>
+<echelle value="0">du regard. </echelle>
+<echelle value="3">Il le percevait, le </echelle>
+<echelle value="1">vivait</echelle>
+<echelle value="3">du fond de multiples distances et sous de nombreux angles. </echelle>
+<echelle value="6">La quatorzième nuit </echelle>
+<echelle value="0">il frôla de l'index </echelle>
+<echelle value="7">l'artère pulmonaire et puis </echelle>
+<echelle value="8">tout le cœur, du </echelle>
+<echelle value="9">dehors et du dedans. </echelle>
+<echelle value="2">L'examen le satisfit. </echelle>
+<echelle value="0">Délibérément il ne rêva pas pendant une nuit : </echelle>
+<echelle value="6">puis il reprit le cœur,</echelle>
+<echelle value="7">invoqua le nom d'une planète, </echelle>
+<echelle value="8">et essaya de </echelle>
+<echelle value="4">voir </echelle>
+<echelle value="5">un autre des organes principaux. </echelle>
+<echelle value="9">Avant un an, il en arriva au squelette, aux paupières. </echelle>
+<echelle value="7">Imaginer les cheveux innombrables fut peut-être la tâche la plus </echelle>
+<echelle value="5">difficile. Il rêva un homme entier, un jeune homme, mais celui-ci </echelle>
+<echelle value="6">ne se dressait pas ni ne parlait ni ne pouvait ouvrir les </echelle>
+<echelle value="3">yeux. </echelle>
+<echelle value="7">Nuit </echelle>
+<echelle value="3">après </echelle>
+<echelle value="7">nuit, </echelle>
+<echelle value="8">l'homme le rêvait endormi.</echelle>
+<echelle value="9">Dans les cosmogonies gnostiques les démiurges pétrissent un rouge Adam qui ne parvient pas à se mettre debout ; </echelle>
+<echelle value="8">aussi inhabile et rude et élémentaire que cet Adam de poussière </echelle>
+<echelle value="9">était l'Adam de rêve que les nuits du magicien avaient fabriqué.</echelle>
+<echelle value="5">Un après-midi </echelle>
+<echelle value="3">l'homme détruisit presque toute son œuvre, mais il </echelle>
+<echelle value="2">se repentit. (Il aurait mieux valu pour lui qu'il la détruisît). </echelle>
+
+<script>
+const couleurs = [
+"#31486b", "#253959", "#203557", "#1c3052", "#152a4a",
+"#122545", "#0d203d", "#0a1b38", "#071936", "#061733"
+];
+
+// Fonction pour interpoler entre deux couleurs
+function interpColor(col1, col2, t) {
+const c1 = parseInt(col1.slice(1), 16);
+const c2 = parseInt(col2.slice(1), 16);
+const r1 = (c1 >> 16) & 255, g1 = (c1 >> 8) & 255, b1 = c1 & 255;
+const r2 = (c2 >> 16) & 255, g2 = (c2 >> 8) & 255, b2 = c2 & 255;
+const r = Math.round(r1 + (r2 - r1) * t);
+const g = Math.round(g1 + (g2 - g1) * t);
+const b = Math.round(b1 + (b2 - b1) * t);
+return `rgb(,,)`;
+}
+
+function updateBackground() {
+const now = new Date();
+const heures = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
+const pos = (heures / 24) * 9; // valeur continue de 0 à 9
+const i = Math.floor(pos);
+const t = pos - i;
+const couleurFond = interpColor(couleurs[i], couleurs[(i + 1) % 10], t);
+document.body.style.backgroundColor = couleurFond;
+
+// Ajuste l'opacité selon la "distance de teinte"
+document.querySelectorAll("echelle").forEach(el => {
+const val = parseInt(el.getAttribute("value"));
+const distance = Math.abs(val - pos);
+const visibilité = Math.max(0, Math.min(1, distance / 2)); // plus proche → plus fondu
+el.style.opacity = visibilité;
+});
+}
+
+// Mise à jour toutes les secondes pour un effet fluide
+updateBackground();
+setInterval(updateBackground, 1000);
+</script>
+</body>
+</html>
+
